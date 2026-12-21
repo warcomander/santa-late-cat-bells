@@ -32,6 +32,8 @@ def validate(text: str) -> None:
         raise ValueError("excuse must not have leading/trailing whitespace")
     if not text.strip():
         raise ValueError("excuse must not be only whitespace")
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
+        raise ValueError("excuse must not contain control characters")
     text.encode("utf-8")  # must be encodable as UTF-8
 
 
